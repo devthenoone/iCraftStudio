@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — iCraft Studios</title>
+<meta name="description" content="Start a project with iCraft Studios — photography, design and digital craft in Doha, Qatar.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+<header class="nav" data-solid>
+  <a class="nav__brand" href="index.html">iCraft Studios<small>Photography &middot; Design</small></a>
+  <nav class="nav__links" id="navLinks">
+    <a href="gallery.html?cat=portfolio">Work</a>
+    <a href="gallery.html?cat=fashion">Photography</a>
+    <a href="gallery.html?cat=logo-design">Design</a>
+    <a href="about.html">About</a>
+    <a class="nav__cta active" href="contact.html">Contact</a>
+  </nav>
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Let's create</p>
+    <h1>Start a project</h1>
+    <p>Tell us about your product, brand or story. We'll shape the shoot — and everything that comes after.</p>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="container contact-grid reveal">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Based in Doha, Qatar — working with brands, restaurants, families and businesses across the region and beyond.</p>
+      <div class="cinfo">
+        <div class="row"><div class="k">WhatsApp</div><div class="v"><a href="https://wa.me/974">+974</a></div></div>
+        <div class="row"><div class="k">Email</div><div class="v"><a href="mailto:hello@icraftstudios.com">hello@icraftstudios.com</a></div></div>
+        <div class="row"><div class="k">Studio</div><div class="v">Doha, Qatar</div></div>
+        <div class="row"><div class="k">Instagram</div><div class="v"><a href="https://www.instagram.com/" target="_blank" rel="noopener">@icraftstudios</a></div></div>
+      </div>
+    </div>
+    <div>
+      <h2>Send a message</h2>
+      <form onsubmit="return sendWhatsApp(event)">
+        <input type="text" id="cName" placeholder="Your name" required>
+        <input type="email" id="cEmail" placeholder="Email address" required>
+        <input type="text" id="cService" placeholder="Service (e.g. Food photography, Branding)">
+        <textarea id="cMsg" placeholder="Tell us about your project" required></textarea>
+        <button type="submit" class="btn" style="align-self:flex-start;cursor:pointer;background:none">Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="margin-top:60px">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">iCraft Studios<small>Photography &middot; Design</small></div>
+        <p>A creative studio in Doha, Qatar. One shoot. Infinite possibilities.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="gallery.html?cat=portfolio">Portfolio</a></li>
+          <li><a href="gallery.html?cat=fashion">Photography</a></li>
+          <li><a href="gallery.html?cat=logo-design">Graphic Design</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://wa.me/974" target="_blank" rel="noopener">WhatsApp &middot; +974</a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.icraftstudios.com" target="_blank" rel="noopener">icraftstudios.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span id="yr"></span> iCraft Studios. All rights reserved.</span>
+      <span>Doha, Qatar</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/site.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+<script>
+document.getElementById("yr").textContent=new Date().getFullYear();
+function sendWhatsApp(e){
+  e.preventDefault();
+  var n=document.getElementById("cName").value;
+  var em=document.getElementById("cEmail").value;
+  var s=document.getElementById("cService").value;
+  var m=document.getElementById("cMsg").value;
+  var text="Hi iCraft Studios,%0A%0AName: "+encodeURIComponent(n)+
+    "%0AEmail: "+encodeURIComponent(em)+
+    "%0AService: "+encodeURIComponent(s)+
+    "%0A%0A"+encodeURIComponent(m);
+  window.open("https://wa.me/974?text="+text,"_blank");
+  return false;
+}
+</script>
+</body>
+</html>
